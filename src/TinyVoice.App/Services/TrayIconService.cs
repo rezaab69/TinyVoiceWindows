@@ -1,6 +1,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 using TinyVoice.Core.Models;
+using TinyVoice.Core.Services;
 
 namespace TinyVoice.App.Services;
 
@@ -28,7 +29,7 @@ public sealed class TrayIconService : IDisposable
     {
         _menu = new ContextMenuStrip();
 
-        _statusItem = new ToolStripMenuItem("TinyVoice — Ready") { Enabled = false };
+        _statusItem = new ToolStripMenuItem($"TinyVoice {AppVersionInfo.Display} — Ready") { Enabled = false };
         _dictateItem = new ToolStripMenuItem("Start Dictation", null, (_, _) => ToggleDictationRequested?.Invoke(this, EventArgs.Empty));
         _modelsSubMenu = new ToolStripMenuItem("Switch Model");
         _soundToggleItem = new ToolStripMenuItem("Sound Cues", null, (_, _) => ToggleSoundCuesRequested?.Invoke(this, EventArgs.Empty))
@@ -48,7 +49,7 @@ public sealed class TrayIconService : IDisposable
 
         _notifyIcon = new NotifyIcon
         {
-            Text = "TinyVoice — Offline Voice Typing",
+            Text = $"TinyVoice {AppVersionInfo.Display} — Offline Voice Typing",
             Icon = LoadAppIcon(),
             ContextMenuStrip = _menu,
             Visible = true

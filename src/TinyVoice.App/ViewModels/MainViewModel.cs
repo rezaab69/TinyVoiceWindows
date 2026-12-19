@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using TinyVoice.Core.Models;
+using TinyVoice.Core.Services;
 
 namespace TinyVoice.App.ViewModels;
 
@@ -21,6 +22,8 @@ public sealed partial class MainViewModel : ObservableObject
     public SettingsViewModel Settings { get; }
     public AboutViewModel About { get; }
     public OverlayViewModel Overlay { get; }
+
+    public string AppVersionDisplay => AppVersionInfo.Display;
 
     [ObservableProperty] private NavPage _currentPage = NavPage.Dictate;
     [ObservableProperty] private object _currentViewModel;

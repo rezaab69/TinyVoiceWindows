@@ -70,6 +70,13 @@
                      Foreground="{DynamicResource TextSecondaryBrush}"
                      Margin="10,0,0,0"
                      VerticalAlignment="Center" />
+          <TextBlock Text="{Binding AppVersionDisplay}"
+                     FontFamily="{StaticResource AppFontFamily}"
+                     FontSize="11.5"
+                     FontWeight="Normal"
+                     Foreground="{DynamicResource TextTertiaryBrush}"
+                     Margin="7,0,0,0"
+                     VerticalAlignment="Center" />
         </StackPanel>
 
         <!-- Caption Buttons -->

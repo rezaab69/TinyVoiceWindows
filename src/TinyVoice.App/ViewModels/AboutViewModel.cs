@@ -9,7 +9,7 @@ namespace TinyVoice.App.ViewModels;
 
 public sealed partial class AboutViewModel : ObservableObject
 {
-    public string AppVersion => "1.0.0";
+    public string AppVersion => AppVersionInfo.Current;
     public string DotNetRuntime => Environment.Version.ToString();
     public string EngineName { get; }
     public string NativeApiStatus { get; }

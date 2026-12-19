@@ -89,4 +89,13 @@ public sealed class LanguageCatalogAndRepositoryTests
             Directory.Delete(dir, recursive: true);
         }
     }
+
+    [Fact]
+    public void AppVersionInfo_ReturnsCleanVersionString()
+    {
+        Assert.False(string.IsNullOrWhiteSpace(AppVersionInfo.Current));
+        Assert.DoesNotContain('+', AppVersionInfo.Current);
+        Assert.Equal($"v{AppVersionInfo.Current}", AppVersionInfo.Display);
+        Assert.True(Version.TryParse(AppVersionInfo.Current, out _));
+    }
 }

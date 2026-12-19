@@ -38,7 +38,7 @@ public sealed class ModelRepository : IModelRepository, IDisposable
         else
         {
             _http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
-            _http.DefaultRequestHeaders.UserAgent.ParseAdd("TinyVoice/1.0 (+https://huggingface.co/TelegramMessenger/TinyASR)");
+            _http.DefaultRequestHeaders.UserAgent.ParseAdd($"TinyVoice/{AppVersionInfo.Current} (+https://huggingface.co/TelegramMessenger/TinyASR)");
             _ownsHttp = true;
         }
 
