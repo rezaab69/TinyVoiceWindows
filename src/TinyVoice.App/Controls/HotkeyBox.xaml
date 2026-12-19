@@ -1,0 +1,40 @@
+<UserControl x:Class="TinyVoice.App.Controls.HotkeyBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="True" Cursor="Hand">
+  <Border x:Name="BoxBorder"
+          Background="{DynamicResource BgInputBrush}"
+          BorderBrush="{DynamicResource BorderSubtleBrush}"
+          BorderThickness="1"
+          CornerRadius="{StaticResource RadiusControl}"
+          MinWidth="206" MinHeight="32">
+    <Grid>
+      <Grid Margin="11,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Name="DisplayTextBlock"
+                   Grid.Column="0"
+                   Text="Ctrl+Alt+Space"
+                   FontFamily="{StaticResource AppFontFamily}"
+                   FontSize="{StaticResource FontSizeBodyCompact}"
+                   FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextPrimaryBrush}"
+                   VerticalAlignment="Center" />
+        <TextBlock x:Name="HintTextBlock"
+                   Grid.Column="1"
+                   Text="Click to edit"
+                   FontFamily="{StaticResource AppFontFamily}"
+                   FontSize="11.5"
+                   Foreground="{DynamicResource TextTertiaryBrush}"
+                   Margin="12,0,0,0"
+                   VerticalAlignment="Center" />
+      </Grid>
+      <Border x:Name="AccentBottomLine"
+              Height="1" VerticalAlignment="Bottom"
+              CornerRadius="0,0,4,4"
+              Background="{DynamicResource BorderInputBottomBrush}" />
+    </Grid>
+  </Border>
+</UserControl>

@@ -1,0 +1,222 @@
+<Window x:Class="TinyVoice.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:vm="clr-namespace:TinyVoice.App.ViewModels"
+        xmlns:views="clr-namespace:TinyVoice.App.Views"
+        Title="TinyVoice"
+        Width="1120" Height="740"
+        MinWidth="880" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BgSidebarBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{StaticResource AppFontFamily}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal">
+
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="38"
+                        ResizeBorderThickness="6"
+                        GlassFrameThickness="0"
+                        CornerRadius="0"
+                        UseAeroCaptionButtons="False" />
+  </shell:WindowChrome.WindowChrome>
+
+  <Window.Resources>
+    <DataTemplate DataType="{x:Type vm:DictateViewModel}">
+      <views:DictateView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ModelsViewModel}">
+      <views:ModelsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+      <views:HistoryView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+      <views:SettingsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:AboutViewModel}">
+      <views:AboutView />
+    </DataTemplate>
+  </Window.Resources>
+
+  <Border x:Name="RootBorder"
+          BorderBrush="{DynamicResource BorderSubtleBrush}"
+          BorderThickness="1">
+    <Grid x:Name="ShellRoot" Background="{DynamicResource BgSidebarBrush}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="38" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <!-- Windows 11-style integrated title bar -->
+      <Grid Grid.Row="0" Background="Transparent">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+          <Image Source="pack://application:,,,/Assets/app.ico"
+                 Width="16" Height="16"
+                 RenderOptions.BitmapScalingMode="HighQuality"
+                 VerticalAlignment="Center" />
+          <TextBlock Text="TinyVoice"
+                     FontFamily="{StaticResource AppFontFamily}"
+                     FontSize="12"
+                     FontWeight="Normal"
+                     Foreground="{DynamicResource TextSecondaryBrush}"
+                     Margin="10,0,0,0"
+                     VerticalAlignment="Center" />
+        </StackPanel>
+
+        <!-- Caption Buttons -->
+        <StackPanel Grid.Column="2" Orientation="Horizontal"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <Button x:Name="MinimizeButton"
+                  Style="{StaticResource CaptionButton}"
+                  ToolTip="Minimize"
+                  Click="OnMinimizeClicked">
+            <TextBlock Text="&#xE921;" />
+          </Button>
+          <Button x:Name="MaximizeButton"
+                  Style="{StaticResource CaptionButton}"
+                  ToolTip="Maximize"
+                  Click="OnMaximizeClicked">
+            <TextBlock x:Name="MaximizeGlyph" Text="&#xE922;" />
+          </Button>
+          <Button x:Name="CloseButton"
+                  Style="{StaticResource CloseCaptionButton}"
+                  ToolTip="Close"
+                  Click="OnCloseClicked">
+            <TextBlock Text="&#xE8BB;" />
+          </Button>
+        </StackPanel>
+      </Grid>
+
+      <!-- Main Shell Body: Sidebar + Rounded Content Canvas -->
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="244" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Clean Windows 11 Navigation Rail -->
+        <Grid Grid.Column="0" Margin="12,10,12,14">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+
+          <!-- Subtle App Subtitle Header -->
+          <StackPanel Grid.Row="0" Margin="10,4,10,18">
+            <TextBlock Text="Voice Typing"
+                       FontFamily="{StaticResource DisplayFontFamily}"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock Text="Offline speech · TinyASR"
+                       FontSize="11.5"
+                       Foreground="{DynamicResource TextTertiaryBrush}"
+                       Margin="0,2,0,0" />
+          </StackPanel>
+
+          <!-- Primary Navigation Items -->
+          <StackPanel Grid.Row="1">
+            <RadioButton Style="{StaticResource NavItemButton}" GroupName="MainNav"
+                         IsChecked="{Binding IsDictateSelected, Mode=OneWay}"
+                         Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:NavPage.Dictate}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE720;" FontSize="15"
+                           Width="26" VerticalAlignment="Center" />
+                <TextBlock Text="Voice Typing" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+
+            <RadioButton Style="{StaticResource NavItemButton}" GroupName="MainNav"
+                         IsChecked="{Binding IsModelsSelected, Mode=OneWay}"
+                         Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:NavPage.Models}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE896;" FontSize="15"
+                           Width="26" VerticalAlignment="Center" />
+                <TextBlock Text="Models" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+
+            <RadioButton Style="{StaticResource NavItemButton}" GroupName="MainNav"
+                         IsChecked="{Binding IsHistorySelected, Mode=OneWay}"
+                         Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:NavPage.History}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE81C;" FontSize="15"
+                           Width="26" VerticalAlignment="Center" />
+                <TextBlock Text="History" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+
+            <RadioButton Style="{StaticResource NavItemButton}" GroupName="MainNav"
+                         IsChecked="{Binding IsSettingsSelected, Mode=OneWay}"
+                         Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:NavPage.Settings}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE713;" FontSize="15"
+                           Width="26" VerticalAlignment="Center" />
+                <TextBlock Text="Settings" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+          </StackPanel>
+
+          <!-- Footer Navigation & Subtle Engine Status -->
+          <StackPanel Grid.Row="2">
+            <Border Height="1" Background="{DynamicResource BorderDividerBrush}" Margin="6,8,6,8" />
+
+            <RadioButton Style="{StaticResource NavItemButton}" GroupName="MainNav"
+                         Margin="0,0,0,10"
+                         IsChecked="{Binding IsAboutSelected, Mode=OneWay}"
+                         Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:NavPage.About}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE946;" FontSize="15"
+                           Width="26" VerticalAlignment="Center" />
+                <TextBlock Text="About" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+
+            <Border CornerRadius="6" Padding="11,8"
+                    Background="{DynamicResource BgSurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                    BorderThickness="1">
+              <StackPanel Orientation="Horizontal">
+                <Ellipse Width="7" Height="7" VerticalAlignment="Center" Margin="0,0,9,0"
+                         Fill="{Binding SidebarState, Converter={StaticResource DictationStateToBrush}}" />
+                <TextBlock Text="{Binding SidebarStatusText}"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           TextTrimming="CharacterEllipsis"
+                           MaxWidth="172"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Grid>
+
+        <!-- Main Content Surface (subtle WinUI 3 navigation pane inset corner) -->
+        <Border Grid.Column="1"
+                Background="{DynamicResource BgCanvasBrush}"
+                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                BorderThickness="1,1,0,0"
+                CornerRadius="8,0,0,0"
+                ClipToBounds="True">
+          <ContentControl x:Name="PageHost"
+                          Content="{Binding CurrentViewModel}"
+                          Margin="32,20,24,16"
+                          Focusable="False">
+            <ContentControl.RenderTransform>
+              <TranslateTransform x:Name="PageSlideTransform" Y="0" />
+            </ContentControl.RenderTransform>
+          </ContentControl>
+        </Border>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

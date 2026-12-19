@@ -1,0 +1,215 @@
+<UserControl x:Class="TinyVoice.App.Views.DictateView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:TinyVoice.App.Controls">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+    <StackPanel MaxWidth="920" Margin="0,0,0,16">
+
+      <!-- Page Header -->
+      <Grid Margin="0,0,0,20">
+        <StackPanel>
+          <TextBlock Text="Voice Typing" Style="{StaticResource PageTitle}" />
+          <TextBlock Text="Use your global shortcut in any Windows app to dictate completely offline." Style="{StaticResource PageSubtitle}" />
+        </StackPanel>
+
+        <Border HorizontalAlignment="Right" VerticalAlignment="Center"
+                Background="{DynamicResource BgSurfaceBrush}"
+                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                BorderThickness="1" CornerRadius="4" Padding="11,6">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE765;" FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding HotkeyDisplay}" FontWeight="SemiBold" FontSize="12.5"
+                       Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+            <TextBlock Text=" · " Foreground="{DynamicResource TextTertiaryBrush}" FontSize="12" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding HotkeyModeLabel}" FontSize="12"
+                       Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- First-run InfoBar (authentic restrained WinUI 3 strip) -->
+      <Border Style="{StaticResource InfoBarBorder}" Margin="0,0,0,14"
+              Visibility="{Binding IsNoModel, Converter={StaticResource BoolToVisibility}}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE946;" FontSize="16"
+                     Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center" Margin="2,0,12,0" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Download a speech model to get started" FontSize="13.5" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock Text="TinyASR language packs are 30–38 MB each and run completely offline. Silero VAD installs automatically."
+                       FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+          </StackPanel>
+          <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Content="Browse models"
+                  Command="{Binding OpenModelsCommand}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <!-- Hero Dictation Control Card -->
+      <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14" Padding="20,18">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+
+          <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+              <Border CornerRadius="4" Padding="8,3"
+                      Background="{Binding State, Converter={StaticResource DictationStateToSoftBrush}}">
+                <StackPanel Orientation="Horizontal">
+                  <Ellipse Width="7" Height="7" Margin="0,0,7,0" VerticalAlignment="Center"
+                           Fill="{Binding State, Converter={StaticResource DictationStateToBrush}}" />
+                  <TextBlock Text="{Binding StatusMessage}" FontSize="12" FontWeight="SemiBold"
+                             Foreground="{Binding State, Converter={StaticResource DictationStateToBrush}}" />
+                </StackPanel>
+              </Border>
+              <TextBlock Text="{Binding ElapsedText}" FontSize="12" FontWeight="SemiBold"
+                         Foreground="{DynamicResource TextSecondaryBrush}"
+                         Margin="10,0,0,0" VerticalAlignment="Center"
+                         Visibility="{Binding IsListening, Converter={StaticResource BoolToVisibility}}" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <controls:WaveformControl Width="68" Height="28"
+                                        Level="{Binding AudioLevel}"
+                                        IsActive="{Binding IsListening}"
+                                        BarBrush="{Binding State, Converter={StaticResource DictationStateToBrush}}" />
+              <Border Width="1" Height="28" Background="{DynamicResource BorderDividerBrush}" Margin="16,0" />
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock FontSize="11" Foreground="{DynamicResource TextTertiaryBrush}" Text="Target window" />
+                <TextBlock FontSize="13.5" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"
+                           Text="{Binding ActiveTargetApp}" TextTrimming="CharacterEllipsis" MaxWidth="390" Margin="0,1,0,0" />
+              </StackPanel>
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Style="{StaticResource SecondaryButton}" Content="Cancel"
+                    Margin="0,0,8,0" Command="{Binding CancelDictationCommand}"
+                    Visibility="{Binding IsListening, Converter={StaticResource BoolToVisibility}}" />
+            <Button Style="{StaticResource PrimaryButton}" Padding="18,8" MinWidth="148"
+                    Command="{Binding ToggleDictationCommand}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="{StaticResource IconFontFamily}"
+                           Text="&#xE720;" FontSize="13.5" Margin="0,0,8,0" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ActionButtonText}" FontSize="13" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Compact Input & Model Selector Strip (Fluent stacked row card) -->
+      <Border Style="{StaticResource CardBorder}" Padding="0" Margin="0,0,0,18">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.15*" />
+            <ColumnDefinition Width="1" />
+            <ColumnDefinition Width="0.8*" />
+            <ColumnDefinition Width="1" />
+            <ColumnDefinition Width="1.1*" />
+          </Grid.ColumnDefinitions>
+
+          <StackPanel Grid.Column="0" Margin="16,13">
+            <TextBlock Text="Active model" FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}" Margin="0,0,0,6" />
+            <ComboBox Style="{StaticResource ModernComboBox}"
+                      ItemsSource="{Binding InstalledSpeechModels}"
+                      SelectedItem="{Binding SelectedModel}"
+                      DisplayMemberPath="DisplayName" />
+          </StackPanel>
+
+          <Border Grid.Column="1" Background="{DynamicResource BorderDividerBrush}" Margin="0,12" />
+
+          <StackPanel Grid.Column="2" Margin="16,13">
+            <TextBlock Text="Language" FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}" Margin="0,0,0,6" />
+            <ComboBox Style="{StaticResource ModernComboBox}"
+                      ItemsSource="{Binding LanguageOptions}"
+                      SelectedItem="{Binding SelectedLanguage}"
+                      DisplayMemberPath="DisplayName" />
+          </StackPanel>
+
+          <Border Grid.Column="3" Background="{DynamicResource BorderDividerBrush}" Margin="0,12" />
+
+          <StackPanel Grid.Column="4" Margin="16,13">
+            <TextBlock Text="Microphone" FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}" Margin="0,0,0,6" />
+            <ComboBox Style="{StaticResource ModernComboBox}"
+                      ItemsSource="{Binding Microphones}"
+                      SelectedItem="{Binding SelectedMicrophone}"
+                      DisplayMemberPath="Name" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Live Transcript Section -->
+      <Grid Margin="2,0,0,8">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="Live transcript" Style="{StaticResource SectionHeading}" VerticalAlignment="Center" />
+          <Border Style="{StaticResource BadgeBorder}" Margin="10,0,0,0">
+            <TextBlock Text="{Binding CurrentLanguageBadge}" FontSize="11" FontWeight="SemiBold"
+                       Foreground="{DynamicResource BadgeNeutralFgBrush}" />
+          </Border>
+          <TextBlock Text="{Binding LastInjectionStatus}" FontSize="12"
+                     Foreground="{DynamicResource SuccessBrush}" Margin="12,0,0,0" VerticalAlignment="Center"
+                     Visibility="{Binding LastInjectionFailed, Converter={StaticResource InverseBoolToVisibility}}" />
+          <TextBlock Text="{Binding LastInjectionStatus}" FontSize="12"
+                     Foreground="{DynamicResource DangerBrush}" Margin="12,0,0,0" VerticalAlignment="Center"
+                     Visibility="{Binding LastInjectionFailed, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Style="{StaticResource SecondaryButton}" Content="Copy" Padding="12,4" MinHeight="28" FontSize="12.5"
+                  Margin="0,0,6,0" Command="{Binding CopyTranscriptCommand}" />
+          <Button Style="{StaticResource GhostButton}" Content="Clear" FontSize="12.5"
+                  Command="{Binding ClearTranscriptCommand}" />
+        </StackPanel>
+      </Grid>
+
+      <Border Background="{DynamicResource BgTranscriptBrush}"
+              BorderBrush="{DynamicResource BorderSubtleBrush}"
+              BorderThickness="1" CornerRadius="8" Padding="18,16" MinHeight="190">
+        <Grid>
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                      Visibility="{Binding HasTranscript, Converter={StaticResource InverseBoolToVisibility}}">
+            <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE720;" FontSize="22"
+                       Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Center" Margin="0,0,0,8" />
+            <TextBlock Text="Your live transcript appears here as you speak"
+                       FontSize="13.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Finalized text is inserted directly into your active Windows application."
+                       FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}"
+                       HorizontalAlignment="Center" Margin="0,3,0,0" />
+          </StackPanel>
+
+          <StackPanel Visibility="{Binding HasTranscript, Converter={StaticResource BoolToVisibility}}"
+                      FlowDirection="{Binding IsRightToLeft, Converter={StaticResource RtlToFlowDirection}}">
+            <TextBox Text="{Binding CommittedText, Mode=OneWay}"
+                     IsReadOnly="True"
+                     Background="Transparent" BorderThickness="0"
+                     Foreground="{DynamicResource TextPrimaryBrush}"
+                     FontFamily="{StaticResource AppFontFamily}" FontSize="15"
+                     TextWrapping="Wrap" Padding="0">
+              <TextBox.Template>
+                <ControlTemplate TargetType="TextBox">
+                  <ScrollViewer x:Name="PART_ContentHost" Margin="0" />
+                </ControlTemplate>
+              </TextBox.Template>
+            </TextBox>
+            <TextBlock Text="{Binding PartialText}"
+                       FontFamily="{StaticResource AppFontFamily}" FontSize="14.5"
+                       FontStyle="Italic"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextWrapping="Wrap" Margin="0,6,0,0"
+                       Visibility="{Binding PartialText, Converter={StaticResource NonEmptyStringToVisibility}}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

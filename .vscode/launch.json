@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch TinyVoice (Debug)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/TinyVoice.App/bin/Debug/net10.0-windows/TinyVoice.App.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/TinyVoice.App",
+      "stopAtEntry": false,
+      "console": "internalConsole"
+    },
+    {
+      "name": "Launch TinyVoice (Release)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-release",
+      "program": "${workspaceFolder}/src/TinyVoice.App/bin/Release/net10.0-windows/TinyVoice.App.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/TinyVoice.App",
+      "stopAtEntry": false,
+      "console": "internalConsole"
+    }
+  ]
+}

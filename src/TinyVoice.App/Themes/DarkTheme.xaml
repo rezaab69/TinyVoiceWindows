@@ -1,0 +1,91 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+  <!-- Base Colors (Fluent 2 / Windows 11 Dark — warm neutral graphite, zero pure black) -->
+  <Color x:Key="ColorBgCanvas">#202020</Color>
+  <Color x:Key="ColorBgSidebar">#1C1C1C</Color>
+  <Color x:Key="ColorBgSurface">#2B2B2B</Color>
+  <Color x:Key="ColorBgSurfaceAlt">#262626</Color>
+  <Color x:Key="ColorControlFill">#343434</Color>
+  <Color x:Key="ColorControlHover">#3C3C3C</Color>
+  <Color x:Key="ColorControlPressed">#2E2E2E</Color>
+  <Color x:Key="ColorAccent">#60CDFF</Color>
+  <Color x:Key="ColorAccentHover">#70D4FF</Color>
+  <Color x:Key="ColorAccentPressed">#4BB8EB</Color>
+
+  <!-- Window & Layer Surfaces -->
+  <SolidColorBrush x:Key="BgCanvasBrush" Color="#202020" />
+  <SolidColorBrush x:Key="BgMicaTintBrush" Color="#CC202020" />
+  <SolidColorBrush x:Key="BgSidebarBrush" Color="#1C1C1C" />
+  <SolidColorBrush x:Key="BgSurfaceBrush" Color="#2B2B2B" />
+  <SolidColorBrush x:Key="BgSurfaceAltBrush" Color="#323232" />
+  <SolidColorBrush x:Key="BgHoverBrush" Color="#363636" />
+  <SolidColorBrush x:Key="BgPressedBrush" Color="#2E2E2E" />
+  <SolidColorBrush x:Key="BgSubtleHoverBrush" Color="#14FFFFFF" />
+  <SolidColorBrush x:Key="BgSubtlePressedBrush" Color="#0CFFFFFF" />
+  <SolidColorBrush x:Key="BgControlBrush" Color="#343434" />
+  <SolidColorBrush x:Key="BgControlHoverBrush" Color="#3E3E3E" />
+  <SolidColorBrush x:Key="BgControlPressedBrush" Color="#2D2D2D" />
+  <SolidColorBrush x:Key="BgInputBrush" Color="#252525" />
+  <SolidColorBrush x:Key="BgInputFocusBrush" Color="#1F1F1F" />
+  <SolidColorBrush x:Key="BgFlyoutBrush" Color="#2C2C2C" />
+  <SolidColorBrush x:Key="BgOverlayBrush" Color="#F2292929" />
+  <SolidColorBrush x:Key="BgTranscriptBrush" Color="#242424" />
+  <SolidColorBrush x:Key="BgCloseHoverBrush" Color="#C42B1C" />
+  <SolidColorBrush x:Key="BgClosePressedBrush" Color="#B1281B" />
+
+  <!-- Subtle Hairline Borders (WinUI 3 top-lit elevation feel) -->
+  <SolidColorBrush x:Key="BorderSubtleBrush" Color="#383838" />
+  <SolidColorBrush x:Key="BorderStrongBrush" Color="#484848" />
+  <SolidColorBrush x:Key="BorderDividerBrush" Color="#333333" />
+  <SolidColorBrush x:Key="BorderInputBottomBrush" Color="#9A9A9A" />
+  <SolidColorBrush x:Key="BorderControlTopBrush" Color="#4B4B4B" />
+  <LinearGradientBrush x:Key="BorderControlBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#474747" Offset="0" />
+    <GradientStop Color="#383838" Offset="1" />
+  </LinearGradientBrush>
+
+  <!-- Text Hierarchy -->
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F3F3F3" />
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C5C5C5" />
+  <SolidColorBrush x:Key="TextTertiaryBrush" Color="#8F8F8F" />
+  <SolidColorBrush x:Key="TextDisabledBrush" Color="#6B6B6B" />
+  <SolidColorBrush x:Key="TextOnAccentBrush" Color="#081218" />
+
+  <!-- Restrained Windows 11 Blue Accent -->
+  <SolidColorBrush x:Key="AccentBrush" Color="#60CDFF" />
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="#72D3FF" />
+  <SolidColorBrush x:Key="AccentPressedBrush" Color="#4BB8EB" />
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="#1F60CDFF" />
+  <SolidColorBrush x:Key="AccentTextBrush" Color="#76D5FF" />
+
+  <!-- Muted Semantic Status Colors (WinUI 3 aligned) -->
+  <SolidColorBrush x:Key="SuccessBrush" Color="#6CCB5F" />
+  <SolidColorBrush x:Key="SuccessSoftBrush" Color="#206CCB5F" />
+  <SolidColorBrush x:Key="DangerBrush" Color="#FF99A4" />
+  <SolidColorBrush x:Key="DangerSoftBrush" Color="#24C42B1C" />
+  <SolidColorBrush x:Key="WarningBrush" Color="#E2B93B" />
+  <SolidColorBrush x:Key="WarningSoftBrush" Color="#20E2B93B" />
+  <SolidColorBrush x:Key="InfoBrush" Color="#60CDFF" />
+  <SolidColorBrush x:Key="InfoSoftBrush" Color="#1C60CDFF" />
+  <SolidColorBrush x:Key="RecordingDotBrush" Color="#E16A73" />
+
+  <!-- Controls -->
+  <SolidColorBrush x:Key="ScrollThumbBrush" Color="#5A5A5A" />
+  <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#787878" />
+  <SolidColorBrush x:Key="SliderTrackBrush" Color="#4F4F4F" />
+  <SolidColorBrush x:Key="ToggleTrackOffBrush" Color="#2B2B2B" />
+  <SolidColorBrush x:Key="ToggleBorderOffBrush" Color="#8F8F8F" />
+  <SolidColorBrush x:Key="ToggleThumbOffBrush" Color="#CCCCCC" />
+  <SolidColorBrush x:Key="ToggleThumbOnBrush" Color="#081218" />
+  <SolidColorBrush x:Key="FocusRingBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="SelectionRowBrush" Color="#16FFFFFF" />
+  <SolidColorBrush x:Key="BadgeNeutralBgBrush" Color="#373737" />
+  <SolidColorBrush x:Key="BadgeNeutralFgBrush" Color="#DCDCDC" />
+
+  <!-- Restrained Elevation -->
+  <sys:Double x:Key="FlyoutShadowOpacity">0.34</sys:Double>
+  <sys:Double x:Key="OverlayShadowOpacity">0.28</sys:Double>
+
+</ResourceDictionary>

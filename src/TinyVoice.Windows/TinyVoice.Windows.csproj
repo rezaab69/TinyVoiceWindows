@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>TinyVoice.Windows</RootNamespace>
+    <UseWPF>false</UseWPF>
+    <Description>Windows platform adapters for audio capture, global hotkeys, push-to-talk hooks, text injection, and startup registration.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TinyVoice.Core\TinyVoice.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,455 @@
+<UserControl x:Class="TinyVoice.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:TinyVoice.App.Controls">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+    <StackPanel MaxWidth="860" Margin="0,0,0,24">
+
+      <!-- Page Header -->
+      <Grid Margin="0,0,0,20">
+        <StackPanel>
+          <TextBlock Text="Settings" Style="{StaticResource PageTitle}" />
+          <TextBlock Text="Customize global shortcuts, text injection, audio input, and TinyASR engine behavior." Style="{StaticResource PageSubtitle}" />
+        </StackPanel>
+        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+                   Text="{Binding StatusMessage}" FontSize="12.5" FontWeight="Medium"
+                   Foreground="{DynamicResource SuccessBrush}"
+                   Visibility="{Binding StatusMessage, Converter={StaticResource NonEmptyStringToVisibility}}" />
+      </Grid>
+
+      <!-- ==================== Section: Global Shortcut ==================== -->
+      <TextBlock Text="Global shortcut" Style="{StaticResource SectionHeading}" Margin="2,0,0,8" />
+
+      <Border Style="{StaticResource SettingRowFirstBorder}">
+        <StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE765;" FontSize="16"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+              <TextBlock Text="Dictation shortcut" Style="{StaticResource SettingTitle}" />
+              <TextBlock Text="Works system-wide in Notepad, Word, VS Code, browsers, and chat apps." Style="{StaticResource SettingDescription}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+              <controls:HotkeyBox Hotkey="{Binding Hotkey, Mode=TwoWay}" Margin="0,0,8,0" />
+              <Button Style="{StaticResource PrimaryButton}" Content="Apply" Padding="14,5" MinHeight="32" Command="{Binding ApplyHotkeyCommand}" />
+            </StackPanel>
+          </Grid>
+
+          <StackPanel Orientation="Horizontal" Margin="34,10,0,0">
+            <TextBlock Text="Presets:" Style="{StaticResource MutedCaption}" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <Button Style="{StaticResource GhostButton}" Content="Ctrl+Alt+Space" FontSize="12" Padding="8,3" MinHeight="24"
+                    Command="{Binding SetPresetHotkeyCommand}" CommandParameter="Ctrl+Alt+Space" />
+            <Button Style="{StaticResource GhostButton}" Content="RightAlt (Hold)" FontSize="12" Padding="8,3" MinHeight="24"
+                    Command="{Binding SetPresetHotkeyCommand}" CommandParameter="RightAlt" />
+            <Button Style="{StaticResource GhostButton}" Content="RightCtrl (Hold)" FontSize="12" Padding="8,3" MinHeight="24"
+                    Command="{Binding SetPresetHotkeyCommand}" CommandParameter="RightCtrl" />
+            <Button Style="{StaticResource GhostButton}" Content="F9 (Hold)" FontSize="12" Padding="8,3" MinHeight="24"
+                    Command="{Binding SetPresetHotkeyCommand}" CommandParameter="F9" />
+          </StackPanel>
+
+          <TextBlock Text="{Binding HotkeyStatus}" FontSize="12" Margin="34,6,0,0"
+                     Foreground="{DynamicResource SuccessBrush}"
+                     Visibility="{Binding HotkeyHasError, Converter={StaticResource InverseBoolToVisibility}}" />
+          <TextBlock Text="{Binding HotkeyStatus}" FontSize="12" Margin="34,6,0,0"
+                     Foreground="{DynamicResource DangerBrush}"
+                     Visibility="{Binding HotkeyHasError, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE7C2;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Activation mode" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Toggle starts and stops on press; PushToTalk listens while held." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <ComboBox Grid.Column="2" Style="{StaticResource ModernComboBox}" Width="206"
+                    ItemsSource="{Binding HotkeyModes}" SelectedItem="{Binding HotkeyMode}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowLastBorder}" Margin="0,0,0,22">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE711;" FontSize="14"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Cancel with Escape" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Aborts the active session without inserting remaining words." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding AllowEscapeToCancel}" />
+        </Grid>
+      </Border>
+
+      <!-- ==================== Section: Text Injection ==================== -->
+      <TextBlock Text="Text injection" Style="{StaticResource SectionHeading}" Margin="2,0,0,8" />
+
+      <Border Style="{StaticResource SettingRowFirstBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE8C1;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Injection method" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Hybrid uses Unicode SendInput for short phrases and clipboard paste for long or multiline text." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <ComboBox Grid.Column="2" Style="{StaticResource ModernComboBox}" Width="206"
+                    ItemsSource="{Binding InjectionModes}" SelectedItem="{Binding InjectionMode}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE823;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Insertion timing" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Insert each sentence on pause, or insert the full paragraph-formatted transcript on stop." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <ComboBox Grid.Column="2" Style="{StaticResource ModernComboBox}" Width="206"
+                    ItemsSource="{Binding InsertTimings}" SelectedItem="{Binding InsertTiming}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE751;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Newline behavior" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Use ShiftEnter when dictating into chat apps where Enter sends the message." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <ComboBox Grid.Column="2" Style="{StaticResource ModernComboBox}" Width="206"
+                    ItemsSource="{Binding NewlineBehaviors}" SelectedItem="{Binding NewlineBehavior}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE75D;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Add trailing space after committed sentences" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Keeps consecutive sentences naturally spaced across pauses." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding AddTrailingSpace}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowLastBorder}" Margin="0,0,0,22">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE77F;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Restore previous clipboard after paste" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Restores clipboard text unless something newer was copied in the meantime." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding RestoreClipboardAfterPaste}" />
+        </Grid>
+      </Border>
+
+      <!-- ==================== Section: Audio & TinyASR Engine ==================== -->
+      <Grid Margin="2,0,0,8">
+        <TextBlock Text="Audio &amp; TinyASR engine" Style="{StaticResource SectionHeading}" VerticalAlignment="Center" />
+        <Button Style="{StaticResource SecondaryButton}" Content="Apply &amp; reload engine"
+                Padding="12,4" MinHeight="28" FontSize="12" HorizontalAlignment="Right"
+                Command="{Binding SaveAndReloadEngineCommand}" />
+      </Grid>
+
+      <Border Style="{StaticResource SettingRowFirstBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE720;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Input microphone" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Captured locally at 16 kHz mono float32." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <ComboBox Grid.Column="2" Style="{StaticResource ModernComboBox}" Width="260"
+                    ItemsSource="{Binding Microphones}" SelectedItem="{Binding SelectedMicrophone}" DisplayMemberPath="Name" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE767;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Input gain" Style="{StaticResource SettingTitle}" />
+            <TextBlock Style="{StaticResource SettingDescription}">
+              <Run Text="{Binding InputGain, StringFormat='{}{0:F1}×', Mode=OneWay}" />
+              <Run Text=" multiplier" />
+            </TextBlock>
+          </StackPanel>
+          <Slider Grid.Column="2" Width="190"
+                  Minimum="0.4" Maximum="2.5" TickFrequency="0.1" IsSnapToTickEnabled="True"
+                  Value="{Binding InputGain}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE950;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="CPU inference threads" Style="{StaticResource SettingTitle}" />
+            <TextBlock Style="{StaticResource SettingDescription}">
+              <Run Text="0 = auto (logical cores available: " />
+              <Run Text="{Binding LogicalCoreCount, Mode=OneWay}" />
+              <Run Text=")" />
+            </TextBlock>
+          </StackPanel>
+          <TextBox Grid.Column="2" Style="{StaticResource ModernTextBox}" Width="88"
+                   Text="{Binding ThreadCount, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE9D9;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Beam width" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="1 = fastest greedy decoding, 4 = recommended accuracy." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <Slider Grid.Column="2" Width="190"
+                  Minimum="1" Maximum="8" TickFrequency="1" IsSnapToTickEnabled="True"
+                  Value="{Binding BeamWidth}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE945;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Low-CPU mode" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Spaces out periodic re-decodes to save battery on laptops." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LowCpuMode}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE8A5;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Automatic paragraphs (TinyPar)" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Uses the optional 700 KB tinypar.tpar model when installed." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding UseTinyParParagraphs}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowLastBorder}" Margin="0,0,0,22">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE774;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Automatic language ID (TinyLID)" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Pre-selects spoken language in multilingual packs when tinylid.bin is installed." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding UseTinyLidAutoSelect}" />
+        </Grid>
+      </Border>
+
+      <!-- ==================== Section: Appearance & Behavior ==================== -->
+      <TextBlock Text="Appearance &amp; behavior" Style="{StaticResource SectionHeading}" Margin="2,0,0,8" />
+
+      <Border Style="{StaticResource SettingRowFirstBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE790;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="App theme" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Choose Dark, Light, or follow your Windows system setting." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <ComboBox Grid.Column="2" Style="{StaticResource ModernComboBox}" Width="180"
+                    ItemsSource="{Binding ThemeModes}" SelectedItem="{Binding ThemeMode}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE740;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,16,0">
+            <TextBlock Text="Floating overlay position" Style="{StaticResource SettingTitle}" />
+            <TextBlock Text="Non-activating pill shown while listening without stealing focus." Style="{StaticResource SettingDescription}" />
+          </StackPanel>
+          <ComboBox Grid.Column="2" Style="{StaticResource ModernComboBox}" Width="180"
+                    ItemsSource="{Binding OverlayPositions}" SelectedItem="{Binding OverlayPosition}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE8A7;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="Show floating dictation overlay" Style="{StaticResource SettingTitle}" VerticalAlignment="Center" Margin="4,0,16,0" />
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowOverlay}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE8D2;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="Show live partial transcript in overlay" Style="{StaticResource SettingTitle}" VerticalAlignment="Center" Margin="4,0,16,0" />
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowPartialTextInOverlay}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE994;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="Play subtle start and stop sound cues" Style="{StaticResource SettingTitle}" VerticalAlignment="Center" Margin="4,0,16,0" />
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding EnableSoundCues}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE8A0;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="Minimize to system tray when closing window" Style="{StaticResource SettingTitle}" VerticalAlignment="Center" Margin="4,0,16,0" />
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding MinimizeToTrayOnClose}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE7E8;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="Launch minimized to system tray on startup" Style="{StaticResource SettingTitle}" VerticalAlignment="Center" Margin="4,0,16,0" />
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LaunchAtStartup}" />
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource SettingRowLastBorder}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFontFamily}" Text="&#xE81C;" FontSize="15"
+                     Foreground="{DynamicResource TextSecondaryBrush}" Width="30" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="Save local dictation history" Style="{StaticResource SettingTitle}" VerticalAlignment="Center" Margin="4,0,16,0" />
+          <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding SaveHistory}" />
+        </Grid>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

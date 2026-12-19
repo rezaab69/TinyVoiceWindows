@@ -1,0 +1,80 @@
+<UserControl x:Class="TinyVoice.App.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+    <StackPanel MaxWidth="820" Margin="0,0,0,20">
+
+      <TextBlock Text="About" Style="{StaticResource PageTitle}" />
+      <TextBlock Text="Private, offline voice typing for Windows powered by Telegram's TinyASR." Style="{StaticResource PageSubtitle}" Margin="0,3,0,20" />
+
+      <!-- App Identity Card -->
+      <Border Style="{StaticResource CardBorder}" Margin="0,0,0,18" Padding="20,16">
+        <StackPanel Orientation="Horizontal">
+          <Image Source="pack://application:,,,/Assets/app.ico"
+                 Width="44" Height="44"
+                 RenderOptions.BitmapScalingMode="HighQuality"
+                 VerticalAlignment="Center" />
+          <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="TinyVoice" FontFamily="{StaticResource DisplayFontFamily}" FontSize="18" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0">
+              <Run Text="Version " />
+              <Run Text="{Binding AppVersion, Mode=OneWay}" />
+              <Run Text=" · Offline speech recognition" />
+            </TextBlock>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- System Specifications Stack -->
+      <TextBlock Text="Runtime details" Style="{StaticResource SectionHeading}" Margin="2,0,0,8" />
+
+      <Border Style="{StaticResource SettingRowFirstBorder}">
+        <Grid>
+          <TextBlock Text="Speech engine" Style="{StaticResource SettingTitle}" />
+          <TextBlock Text="{Binding EngineName}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" />
+        </Grid>
+      </Border>
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <TextBlock Text="Native library status" Style="{StaticResource SettingTitle}" />
+          <TextBlock Text="{Binding NativeApiStatus}" FontSize="13" Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Right" />
+        </Grid>
+      </Border>
+      <Border Style="{StaticResource SettingRowBorder}">
+        <Grid>
+          <TextBlock Text=".NET runtime" Style="{StaticResource SettingTitle}" />
+          <TextBlock Text="{Binding DotNetRuntime}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" />
+        </Grid>
+      </Border>
+      <Border Style="{StaticResource SettingRowLastBorder}" Margin="0,0,0,18">
+        <Grid>
+          <TextBlock Text="Data &amp; models directory" Style="{StaticResource SettingTitle}" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding DataDirectory}" FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}"
+                     HorizontalAlignment="Right" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="430" />
+        </Grid>
+      </Border>
+
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,22">
+        <Button Style="{StaticResource SecondaryButton}" Content="Open data folder" Margin="0,0,8,0"
+                Command="{Binding OpenDataDirectoryCommand}" />
+        <Button Style="{StaticResource SecondaryButton}" Content="TinyASR on Hugging Face" Margin="0,0,8,0"
+                Command="{Binding OpenUrlCommand}" CommandParameter="https://huggingface.co/TelegramMessenger/TinyASR" />
+        <Button Style="{StaticResource SecondaryButton}" Content="TinyASR on GitHub"
+                Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/dkaraush/tinyasr" />
+      </StackPanel>
+
+      <!-- Privacy & Licensing -->
+      <TextBlock Text="Privacy &amp; licensing" Style="{StaticResource SectionHeading}" Margin="2,0,0,8" />
+      <Border Style="{StaticResource CardBorder}">
+        <StackPanel>
+          <TextBlock Text="100% offline processing. All microphone audio is transcribed locally on your PC using quantized INT4 Zipformer2/Zapformer models and Silero VAD. No speech or dictated text is ever uploaded to any external service."
+                     FontSize="13" LineHeight="20" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,10" />
+          <TextBlock Text="TinyASR and its quantized models are licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later). Silero VAD is licensed under the MIT License. See LICENSE and THIRD_PARTY_NOTICES.md in the repository for full attribution."
+                     FontSize="13" LineHeight="20" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

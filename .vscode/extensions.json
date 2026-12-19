@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "ms-dotnettools.csdevkit",
+    "ms-dotnettools.csharp",
+    "rust-lang.rust-analyzer",
+    "editorconfig.editorconfig"
+  ]
+}

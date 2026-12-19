@@ -1,0 +1,24 @@
+<Application x:Class="TinyVoice.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:TinyVoice.App.Converters">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Themes/DarkTheme.xaml" />
+        <ResourceDictionary Source="Themes/Tokens.xaml" />
+        <ResourceDictionary Source="Themes/Controls.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+
+      <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+      <converters:InverseBoolConverter x:Key="InverseBool" />
+      <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
+      <converters:NonEmptyStringToVisibilityConverter x:Key="NonEmptyStringToVisibility" />
+      <converters:EmptyStringToVisibilityConverter x:Key="EmptyStringToVisibility" />
+      <converters:RtlToFlowDirectionConverter x:Key="RtlToFlowDirection" />
+      <converters:EnumEqualsConverter x:Key="EnumEquals" />
+      <converters:DictationStateToBrushConverter x:Key="DictationStateToBrush" />
+      <converters:DictationStateToSoftBrushConverter x:Key="DictationStateToSoftBrush" />
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

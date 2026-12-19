@@ -1,0 +1,214 @@
+<UserControl x:Class="TinyVoice.App.Views.ModelsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid MaxWidth="960">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <Grid Grid.Row="0" Margin="0,0,0,16">
+      <StackPanel>
+        <TextBlock Text="Speech Models" Style="{StaticResource PageTitle}" />
+        <TextBlock Style="{StaticResource PageSubtitle}">
+          <Run Text="{Binding InstalledCount, Mode=OneWay}" />
+          <Run Text=" language pack(s) installed · " />
+          <Run Text="{Binding DiskUsageLabel, Mode=OneWay}" />
+        </TextBlock>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Button Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"
+                Command="{Binding OpenModelsFolderCommand}">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE838;" FontSize="13" Margin="0,0,7,0" VerticalAlignment="Center" />
+            <TextBlock Text="Open folder" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button Style="{StaticResource SecondaryButton}"
+                Command="{Binding RefreshFromHuggingFaceCommand}"
+                IsEnabled="{Binding IsRefreshing, Converter={StaticResource InverseBool}}">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE72C;" FontSize="12.5" Margin="0,0,7,0" VerticalAlignment="Center" />
+            <TextBlock Text="Refresh catalog" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+
+    <!-- Search, Filters & InfoBar -->
+    <StackPanel Grid.Row="1" Margin="0,0,0,14">
+      <Grid Margin="0,0,0,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="300" />
+          <ColumnDefinition Width="16" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <TextBox Grid.Column="0" Style="{StaticResource SearchTextBox}"
+                 Tag="Search languages or model codes…"
+                 Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" />
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <RadioButton Style="{StaticResource FilterChip}" Content="All" GroupName="ModelFilter"
+                       IsChecked="{Binding SelectedFilter, Converter={StaticResource EnumEquals}, ConverterParameter=All, Mode=OneWay}"
+                       Command="{Binding SetFilterCommand}" CommandParameter="All" />
+          <RadioButton Style="{StaticResource FilterChip}" Content="Installed" GroupName="ModelFilter"
+                       IsChecked="{Binding SelectedFilter, Converter={StaticResource EnumEquals}, ConverterParameter=Installed, Mode=OneWay}"
+                       Command="{Binding SetFilterCommand}" CommandParameter="Installed" />
+          <RadioButton Style="{StaticResource FilterChip}" Content="Available" GroupName="ModelFilter"
+                       IsChecked="{Binding SelectedFilter, Converter={StaticResource EnumEquals}, ConverterParameter=Available, Mode=OneWay}"
+                       Command="{Binding SetFilterCommand}" CommandParameter="Available" />
+          <RadioButton Style="{StaticResource FilterChip}" Content="Multilingual" GroupName="ModelFilter"
+                       IsChecked="{Binding SelectedFilter, Converter={StaticResource EnumEquals}, ConverterParameter=Multilingual, Mode=OneWay}"
+                       Command="{Binding SetFilterCommand}" CommandParameter="Multilingual" />
+          <RadioButton Style="{StaticResource FilterChip}" Content="Components" GroupName="ModelFilter"
+                       IsChecked="{Binding SelectedFilter, Converter={StaticResource EnumEquals}, ConverterParameter=System, Mode=OneWay}"
+                       Command="{Binding SetFilterCommand}" CommandParameter="System" />
+        </StackPanel>
+      </Grid>
+
+      <Border Style="{StaticResource InfoBarBorder}" Padding="12,8"
+              Visibility="{Binding StatusBanner, Converter={StaticResource NonEmptyStringToVisibility}}">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE946;" FontSize="13.5"
+                     Foreground="{DynamicResource InfoBrush}" Margin="0,0,9,0" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding StatusBanner}" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+
+    <!-- Scrollable Catalog Lists -->
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+      <StackPanel Margin="0,0,0,16">
+
+        <!-- Shared System Components -->
+        <StackPanel Margin="0,0,0,20">
+          <TextBlock Text="Core &amp; optional components" Style="{StaticResource SectionHeading}" Margin="2,0,0,8" />
+          <ItemsControl ItemsSource="{Binding SystemComponents}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Style="{StaticResource SettingRowBorder}" CornerRadius="6" Margin="0,0,0,4" Padding="18,13">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0" VerticalAlignment="Center">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding DisplayName}" FontSize="13.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                        <Border Style="{StaticResource BadgeBorder}" Margin="8,0,0,0">
+                          <TextBlock Text="{Binding ArchitectureBadge}" FontSize="10.5" FontWeight="Medium"
+                                     Foreground="{DynamicResource BadgeNeutralFgBrush}" />
+                        </Border>
+                        <Border Style="{StaticResource StatusBadgeBorder}" Margin="6,0,0,0"
+                                Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVisibility}}">
+                          <TextBlock Text="Installed" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}" />
+                        </Border>
+                      </StackPanel>
+                      <TextBlock Text="{Binding Description}" Style="{StaticResource SettingDescription}" />
+
+                      <StackPanel Margin="0,9,0,0" Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVisibility}}">
+                        <ProgressBar Style="{StaticResource ModernProgressBar}" Value="{Binding ProgressValue}" Maximum="100" />
+                        <TextBlock Text="{Binding ProgressLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" />
+                      </StackPanel>
+                      <TextBlock Text="{Binding StatusNotice}" FontSize="11.5" Foreground="{DynamicResource InfoBrush}" Margin="0,4,0,0"
+                                 Visibility="{Binding StatusNotice, Converter={StaticResource NonEmptyStringToVisibility}}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding DownloadSizeLabel}" FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}"
+                                 VerticalAlignment="Center" Margin="0,0,12,0"
+                                 Visibility="{Binding IsInstalled, Converter={StaticResource InverseBoolToVisibility}}" />
+                      <Button Style="{StaticResource PrimaryButton}" Content="Download" Padding="13,5" MinHeight="29" FontSize="12.5"
+                              Command="{Binding DownloadCommand}"
+                              Visibility="{Binding CanDownload, Converter={StaticResource BoolToVisibility}}" />
+                      <Button Style="{StaticResource DangerButton}" Content="Cancel" Padding="12,5" MinHeight="29" FontSize="12.5"
+                              Command="{Binding CancelDownloadCommand}"
+                              Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVisibility}}" />
+                      <Button Style="{StaticResource GhostButton}" Content="Verify" FontSize="12" Margin="0,0,4,0"
+                              Command="{Binding VerifyCommand}"
+                              Visibility="{Binding CanDelete, Converter={StaticResource BoolToVisibility}}" />
+                      <Button Style="{StaticResource DangerButton}" Content="Delete" Padding="11,5" MinHeight="29" FontSize="12"
+                              Command="{Binding DeleteCommand}"
+                              Visibility="{Binding CanDelete, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+        <!-- Language Packs -->
+        <TextBlock Text="Language packs (TinyASR INT4)" Style="{StaticResource SectionHeading}" Margin="2,0,0,8" />
+        <ItemsControl ItemsSource="{Binding FilteredSpeechModels}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Style="{StaticResource SettingRowBorder}" CornerRadius="6" Margin="0,0,0,4" Padding="18,13">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+
+                  <StackPanel Grid.Column="0" Margin="0,0,16,0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="{Binding DisplayName}" FontSize="13.5" FontWeight="SemiBold"
+                                 Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                      <Border Style="{StaticResource BadgeBorder}" Margin="8,0,0,0">
+                        <TextBlock Text="{Binding ArchitectureBadge}" FontSize="10.5" FontWeight="Medium"
+                                   Foreground="{DynamicResource BadgeNeutralFgBrush}" />
+                      </Border>
+                      <Border Style="{StaticResource StatusBadgeBorder}" Margin="6,0,0,0"
+                              Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="Active" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}" />
+                      </Border>
+                    </StackPanel>
+
+                    <TextBlock FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}" Margin="0,3,0,0" TextWrapping="Wrap">
+                      <Run Text="{Binding LanguagesLabel, Mode=OneWay}" />
+                      <Run Text=" · " />
+                      <Run Text="{Binding DownloadSizeLabel, Mode=OneWay}" />
+                      <Run Text=" download" />
+                    </TextBlock>
+
+                    <StackPanel Margin="0,9,0,0" Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVisibility}}">
+                      <ProgressBar Style="{StaticResource ModernProgressBar}" Value="{Binding ProgressValue}" Maximum="100" />
+                      <TextBlock Text="{Binding ProgressLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding StatusNotice}" FontSize="11.5" Foreground="{DynamicResource InfoBrush}" Margin="0,4,0,0"
+                               Visibility="{Binding StatusNotice, Converter={StaticResource NonEmptyStringToVisibility}}" />
+                  </StackPanel>
+
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource PrimaryButton}" Content="Download" Padding="13,5" MinHeight="29" FontSize="12.5"
+                            Command="{Binding DownloadCommand}"
+                            Visibility="{Binding CanDownload, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Style="{StaticResource DangerButton}" Content="Cancel" Padding="12,5" MinHeight="29" FontSize="12.5"
+                            Command="{Binding CancelDownloadCommand}"
+                            Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Style="{StaticResource PrimaryButton}" Content="Use model" Padding="13,5" MinHeight="29" FontSize="12.5"
+                            Margin="0,0,6,0" Command="{Binding ActivateCommand}"
+                            Visibility="{Binding CanActivate, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Style="{StaticResource GhostButton}" Content="Verify" FontSize="12" Margin="0,0,4,0"
+                            Command="{Binding VerifyCommand}"
+                            Visibility="{Binding CanDelete, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Style="{StaticResource DangerButton}" Content="Delete" Padding="11,5" MinHeight="29" FontSize="12"
+                            Command="{Binding DeleteCommand}"
+                            Visibility="{Binding CanDelete, Converter={StaticResource BoolToVisibility}}" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

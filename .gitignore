@@ -1,0 +1,29 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.cache
+TestResults/
+publish/
+
+# Native Rust build artifacts
+native/tinyasr/target/
+native/tinyasr/Cargo.lock
+src/TinyVoice.Engine.TinyAsr/runtimes/win-x64/native/*.dll
+
+# Downloaded user models & temp files
+*.tzf
+*.tzf.gz
+*.tpar
+*.tpar.gz
+*.onnx
+*.onnx.gz
+*.downloading
+*.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vs/
+*.log

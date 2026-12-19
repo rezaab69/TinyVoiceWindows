@@ -1,0 +1,33 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+  <!-- Typography (Windows 11 Segoe UI Variable with graceful Windows 10 Segoe UI fallback) -->
+  <FontFamily x:Key="AppFontFamily">Segoe UI Variable Text, Segoe UI, Tahoma</FontFamily>
+  <FontFamily x:Key="DisplayFontFamily">Segoe UI Variable Display, Segoe UI Variable Text, Segoe UI</FontFamily>
+  <FontFamily x:Key="IconFontFamily">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+  <!-- Fluent 2 Type Ramp -->
+  <sys:Double x:Key="FontSizeTitle">26</sys:Double>
+  <sys:Double x:Key="FontSizeSubtitle">18</sys:Double>
+  <sys:Double x:Key="FontSizeBodyLarge">15</sys:Double>
+  <sys:Double x:Key="FontSizeBodyStrong">14</sys:Double>
+  <sys:Double x:Key="FontSizeBody">13.5</sys:Double>
+  <sys:Double x:Key="FontSizeBodyCompact">13</sys:Double>
+  <sys:Double x:Key="FontSizeCaption">12</sys:Double>
+  <sys:Double x:Key="FontSizeBadge">11</sys:Double>
+
+  <!-- Restrained Fluent 2 Corner Radii -->
+  <CornerRadius x:Key="RadiusControl">4</CornerRadius>
+  <CornerRadius x:Key="RadiusCard">8</CornerRadius>
+  <CornerRadius x:Key="RadiusFlyout">8</CornerRadius>
+  <CornerRadius x:Key="RadiusBadge">4</CornerRadius>
+
+  <!-- Consistent Control Heights & Spacing -->
+  <sys:Double x:Key="TitleBarHeight">38</sys:Double>
+  <sys:Double x:Key="SidebarWidth">244</sys:Double>
+  <sys:Double x:Key="ControlHeight">32</sys:Double>
+  <Thickness x:Key="PageContentMargin">32,16,32,24</Thickness>
+  <Thickness x:Key="SettingCardPadding">18,14</Thickness>
+
+</ResourceDictionary>

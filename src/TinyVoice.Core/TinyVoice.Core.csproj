@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>TinyVoice.Core</RootNamespace>
+    <Description>Platform-agnostic core models, abstractions, catalog, formatting, and orchestration services for TinyVoice.</Description>
+  </PropertyGroup>
+</Project>

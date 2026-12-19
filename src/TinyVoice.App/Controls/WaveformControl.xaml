@@ -1,0 +1,16 @@
+<UserControl x:Class="TinyVoice.App.Controls.WaveformControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="28" Width="64" UseLayoutRounding="True">
+  <Grid x:Name="BarsGrid" VerticalAlignment="Center" HorizontalAlignment="Center">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+      <Border x:Name="Bar0" Width="3.5" Height="6" CornerRadius="2" Margin="1.6,0" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+      <Border x:Name="Bar1" Width="3.5" Height="8" CornerRadius="2" Margin="1.6,0" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+      <Border x:Name="Bar2" Width="3.5" Height="11" CornerRadius="2" Margin="1.6,0" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+      <Border x:Name="Bar3" Width="3.5" Height="14" CornerRadius="2" Margin="1.6,0" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+      <Border x:Name="Bar4" Width="3.5" Height="11" CornerRadius="2" Margin="1.6,0" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+      <Border x:Name="Bar5" Width="3.5" Height="8" CornerRadius="2" Margin="1.6,0" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+      <Border x:Name="Bar6" Width="3.5" Height="6" CornerRadius="2" Margin="1.6,0" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+    </StackPanel>
+  </Grid>
+</UserControl>

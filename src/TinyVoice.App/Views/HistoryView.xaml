@@ -1,0 +1,95 @@
+<UserControl x:Class="TinyVoice.App.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid MaxWidth="920">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <Grid Grid.Row="0" Margin="0,0,0,16">
+      <StackPanel>
+        <TextBlock Text="History" Style="{StaticResource PageTitle}" />
+        <TextBlock Text="Stored locally on this PC only and never uploaded anywhere." Style="{StaticResource PageSubtitle}" />
+      </StackPanel>
+      <Button HorizontalAlignment="Right" VerticalAlignment="Center"
+              Style="{StaticResource DangerButton}" Content="Clear all"
+              Command="{Binding ClearAllCommand}"
+              Visibility="{Binding IsEmpty, Converter={StaticResource InverseBoolToVisibility}}" />
+    </Grid>
+
+    <StackPanel Grid.Row="1" Margin="0,0,0,14">
+      <TextBox Style="{StaticResource SearchTextBox}"
+               Tag="Search dictations, languages, or target app…"
+               Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+               HorizontalAlignment="Left" Width="340" />
+      <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource SuccessBrush}"
+                 Margin="2,8,0,0"
+                 Visibility="{Binding StatusMessage, Converter={StaticResource NonEmptyStringToVisibility}}" />
+    </StackPanel>
+
+    <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="28,32"
+            VerticalAlignment="Top"
+            Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
+      <StackPanel HorizontalAlignment="Center">
+        <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE81C;" FontSize="24"
+                   Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Center" Margin="0,0,0,10" />
+        <TextBlock Text="No dictations recorded yet" FontSize="14.5" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" />
+        <TextBlock Text="Your recent offline voice typing sessions will appear here for quick copy and review."
+                   FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                   HorizontalAlignment="Center" Margin="0,4,0,0" />
+      </StackPanel>
+    </Border>
+
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0"
+                  Visibility="{Binding IsEmpty, Converter={StaticResource InverseBoolToVisibility}}">
+      <ItemsControl ItemsSource="{Binding FilteredEntries}" Margin="0,0,0,16">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Style="{StaticResource SettingRowBorder}" CornerRadius="6" Margin="0,0,0,4" Padding="18,13">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <Border Style="{StaticResource BadgeBorder}" Margin="0,0,8,0">
+                      <TextBlock Text="{Binding LanguageLabel}" FontSize="10.5" FontWeight="SemiBold"
+                                 Foreground="{DynamicResource BadgeNeutralFgBrush}" />
+                    </Border>
+                    <TextBlock Text="{Binding TimestampLabel}" FontSize="11.5"
+                               Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text=" · " FontSize="11.5" Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding DurationLabel}" FontSize="11.5"
+                               Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text=" · " FontSize="11.5" Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding TargetAppLabel}" FontSize="11.5"
+                               Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" MaxWidth="260" />
+                  </StackPanel>
+
+                  <TextBlock Text="{Binding Text}"
+                             FontSize="13.5" Foreground="{DynamicResource TextPrimaryBrush}"
+                             TextWrapping="Wrap"
+                             FlowDirection="{Binding IsRightToLeft, Converter={StaticResource RtlToFlowDirection}}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                  <Button Style="{StaticResource SecondaryButton}" Content="Copy" Padding="11,4" MinHeight="28" FontSize="12"
+                          Margin="0,0,4,0" Command="{Binding CopyCommand}" />
+                  <Button Style="{StaticResource IconButton}" Command="{Binding DeleteCommand}" ToolTip="Delete entry">
+                    <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="&#xE74D;" FontSize="13" />
+                  </Button>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

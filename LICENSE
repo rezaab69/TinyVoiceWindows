@@ -1,0 +1,5 @@
+TinyVoice is distributed under the GNU General Public License v3.0 or later (GPL-3.0-or-later)
+to match the license of Telegram's TinyASR library and quantized model packs.
+
+See the full GPL-3.0 license text in native/tinyasr/LICENSE or online at:
+https://www.gnu.org/licenses/gpl-3.0.html
